@@ -21,6 +21,12 @@ Generated from the docstrings in the code, grouped by task family.
         - FullConformalRegressor
         - CopulaConformalRegressor
         - EllipsoidalConformalRegressor
+        - CoCoNetSpline
+        - CoCoNetICNN
+        - ConvexConformalRegressor
+        - MultiviewConformalRegressor
+        - MultiviewConformalClassifier
+        - embedding_shift_diagnostic
         - ConformalSurvivalRegressor
         - kaplan_meier
         - ConformalITE

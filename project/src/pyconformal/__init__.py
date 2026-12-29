@@ -123,6 +123,10 @@ _EXPORTS: dict[str, tuple[str, str | None]] = {
     "estimate_label_shift_weights": ("pyconformal.label_shift", "estimate_label_shift_weights"),
     "CopulaConformalRegressor": ("pyconformal.multivariate", "CopulaConformalRegressor"),
     "EllipsoidalConformalRegressor": ("pyconformal.multivariate", "EllipsoidalConformalRegressor"),
+    "convex": ("pyconformal.convex", None),
+    "CoCoNetSpline": ("pyconformal.convex", "CoCoNetSpline"),
+    "CoCoNetICNN": ("pyconformal.convex", "CoCoNetICNN"),
+    "ConvexConformalRegressor": ("pyconformal.convex", "ConvexConformalRegressor"),
     "ConditionalConformalRegressor": ("pyconformal.conditional", "ConditionalConformalRegressor"),
     "ConformalEPredictor": ("pyconformal.evalues", "ConformalEPredictor"),
     "ConformalDecisionControl": ("pyconformal.decision", "ConformalDecisionControl"),
@@ -186,6 +190,35 @@ _EXPORTS: dict[str, tuple[str, str | None]] = {
     "audit_martingale_impossibility": ("pyconformal.causal_audit", "audit_martingale_impossibility"),
     "audit_calibration_causality": ("pyconformal.causal_audit", "audit_calibration_causality"),
     "certify_causal_conformal": ("pyconformal.causal_audit", "certify_causal_conformal"),
+    "scoring": ("pyconformal.scoring", None),
+    "crps_empirical": ("pyconformal.scoring", "crps_empirical"),
+    "crps_grid": ("pyconformal.scoring", "crps_grid"),
+    "weighted_interval_score": ("pyconformal.scoring", "weighted_interval_score"),
+    "wis": ("pyconformal.scoring", "wis"),
+    "beta_energy_score": ("pyconformal.scoring", "beta_energy_score"),
+    "crls_grid": ("pyconformal.scoring", "crls_grid"),
+    "log_score_density": ("pyconformal.scoring", "log_score_density"),
+    "dpd_score": ("pyconformal.scoring", "dpd_score"),
+    "mcb_dsc_decomposition": ("pyconformal.scoring", "mcb_dsc_decomposition"),
+    "fold_amce": ("pyconformal.scoring", "fold_amce"),
+    "worst_slab_coverage": ("pyconformal.scoring", "worst_slab_coverage"),
+    "pit_diagnostics": ("pyconformal.scoring", "pit_diagnostics"),
+    "ScoreGuidedConformal": ("pyconformal.scoring", "ScoreGuidedConformal"),
+    "DistributionalFMConformalizer": ("pyconformal.scoring", "DistributionalFMConformalizer"),
+    "multiview": ("pyconformal.multiview", None),
+    "MultiviewConformalRegressor": ("pyconformal.multiview", "MultiviewConformalRegressor"),
+    "MultiviewConformalClassifier": ("pyconformal.multiview", "MultiviewConformalClassifier"),
+    "embedding_shift_diagnostic": ("pyconformal.multiview", "embedding_shift_diagnostic"),
+    "ConformalEarlyExit": ("pyconformal.early_exit", "ConformalEarlyExit"),
+    "ErmolievMeasureDRO": ("pyconformal.ermoliev_dro", "ErmolievMeasureDRO"),
+    "ErmolievConformalSensitivity": ("pyconformal.ermoliev_dro", "ErmolievConformalSensitivity"),
+    "ErmolievSensitivityResult": ("pyconformal.ermoliev_dro", "ErmolievSensitivityResult"),
+    "YurinskiiHilbertCP": ("pyconformal.yurinskii_hilbert", "YurinskiiHilbertCP"),
+    "yurinskii_spectral_constant": ("pyconformal.yurinskii_hilbert", "yurinskii_spectral_constant"),
+    "yurinskii_tail_probability": ("pyconformal.yurinskii_hilbert", "yurinskii_tail_probability"),
+    "yurinskii_tail_radius": ("pyconformal.yurinskii_hilbert", "yurinskii_tail_radius"),
+    "LogunovSkorokhodCP": ("pyconformal.logunov_skorokhod", "LogunovSkorokhodCP"),
+    "skorokhod_j1_distance": ("pyconformal.logunov_skorokhod", "skorokhod_j1_distance"),
 }
 
 if TYPE_CHECKING:
@@ -296,6 +329,8 @@ if TYPE_CHECKING:
     from pyconformal.survival import ConformalSurvivalRegressor, kaplan_meier
     from pyconformal.label_shift import LabelShiftConformalClassifier, estimate_label_shift_weights
     from pyconformal.multivariate import CopulaConformalRegressor, EllipsoidalConformalRegressor
+    from pyconformal import convex
+    from pyconformal.convex import CoCoNetICNN, CoCoNetSpline, ConvexConformalRegressor
     from pyconformal.conditional import ConditionalConformalRegressor
     from pyconformal.evalues import ConformalEPredictor
     from pyconformal.decision import ConformalDecisionControl, DecisionResult
@@ -357,6 +392,25 @@ if TYPE_CHECKING:
         ConformalNBEATSConfig,
         ConformalNHITS,
         ConformalNHITSConfig,
+    )
+    from pyconformal import multiview
+    from pyconformal.multiview import (
+        MultiviewConformalClassifier,
+        MultiviewConformalRegressor,
+        embedding_shift_diagnostic,
+    )
+    from pyconformal.early_exit import ConformalEarlyExit
+    from pyconformal.ermoliev_dro import (
+        ErmolievConformalSensitivity,
+        ErmolievMeasureDRO,
+        ErmolievSensitivityResult,
+    )
+    from pyconformal.logunov_skorokhod import LogunovSkorokhodCP, skorokhod_j1_distance
+    from pyconformal.yurinskii_hilbert import (
+        YurinskiiHilbertCP,
+        yurinskii_spectral_constant,
+        yurinskii_tail_probability,
+        yurinskii_tail_radius,
     )
 
 __all__ = [
@@ -472,6 +526,10 @@ __all__ = [
     "estimate_label_shift_weights",
     "CopulaConformalRegressor",
     "EllipsoidalConformalRegressor",
+    "convex",
+    "CoCoNetSpline",
+    "CoCoNetICNN",
+    "ConvexConformalRegressor",
     "ConditionalConformalRegressor",
     "ConformalEPredictor",
     "ConformalDecisionControl",
@@ -536,6 +594,35 @@ __all__ = [
     "audit_martingale_impossibility",
     "audit_calibration_causality",
     "certify_causal_conformal",
+    "scoring",
+    "crps_empirical",
+    "crps_grid",
+    "weighted_interval_score",
+    "wis",
+    "beta_energy_score",
+    "crls_grid",
+    "log_score_density",
+    "dpd_score",
+    "mcb_dsc_decomposition",
+    "fold_amce",
+    "worst_slab_coverage",
+    "pit_diagnostics",
+    "ScoreGuidedConformal",
+    "DistributionalFMConformalizer",
+    "multiview",
+    "MultiviewConformalRegressor",
+    "MultiviewConformalClassifier",
+    "embedding_shift_diagnostic",
+    "ConformalEarlyExit",
+    "ErmolievMeasureDRO",
+    "ErmolievConformalSensitivity",
+    "ErmolievSensitivityResult",
+    "YurinskiiHilbertCP",
+    "yurinskii_spectral_constant",
+    "yurinskii_tail_probability",
+    "yurinskii_tail_radius",
+    "LogunovSkorokhodCP",
+    "skorokhod_j1_distance",
     "__version__",
 ]
 

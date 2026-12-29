@@ -69,6 +69,8 @@ nav:
       - "Jackknife+ and CV+": methods/jackknife-plus.md
       - "Full (transductive) conformal": methods/full-conformal.md
       - "Multivariate (copula & ellipsoid)": methods/multivariate.md
+      - "Convex sets (CoCoNet)": methods/convex.md
+      - "Multimodal & multiview": methods/multiview.md
       - "Survival (right-censored)": methods/survival.md
       - "Causal inference (ITE)": methods/causal.md
       - "A/B testing & sequential": methods/ab-testing.md
